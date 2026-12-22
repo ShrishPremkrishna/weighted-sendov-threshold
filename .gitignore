@@ -1,0 +1,10 @@
+.lake/
+lake-manifest.json
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.synctex.gz
+.venv/
+__pycache__/

@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\hypersetup{pdftitle={Nine atoms are needed to violate the weighted Sendov conjecture},
+  pdfauthor={Shrish Premkrishna}}
+\newcommand{\C}{\mathbb C}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\bs}{\beta_*}
+\title{Nine atoms are needed to violate the weighted Sendov conjecture}
+\author{Shrish Premkrishna}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Khavinson, Pereira, Putinar, Saff and Shimorin conjectured that every atom of least mass lies within the covering radius of a zero of the Cauchy transform. We prove this for probability measures on two to eight points in the plane. Equality occurs precisely for uniform measures on regular polygons, including an antipodal pair. We give a counterexample on nine points with rational coordinates and rational masses. Thus nine is the least possible support size.
+\end{abstract}
+
+\section{Introduction}
+Let $\mu=\sum_{j=0}^{n-1}\alpha_j\delta_{z_j}$ be a probability measure on $n\ge2$ distinct points of $\C$, with $\alpha_j>0$. Its Cauchy transform
+\[
+C_\mu(z)=\sum_j\frac{\alpha_j}{z-z_j}
+\]
+has $n-1$ zeros, counted with multiplicity, all off the support. Write $R$ for the radius of the smallest disk containing the support. Conjecture~9 of Khavinson, Pereira, Putinar, Saff and Shimorin \cite{K} asks whether every atom of least mass lies within distance $R$ of a zero of $C_\mu$.
+
+\begin{theorem}\label{lower}
+Let the support of $\mu$ have $2\le n\le8$ points and lie in a closed disk of radius $R$. Every atom of least mass has distance at most $R$ from some zero of $C_\mu$. If for some such atom the nearest distance equals $R$, then $\mu$ is uniform on the vertices of a regular $n$-gon inscribed in the disk (an antipodal pair if $n=2$).
+\end{theorem}
+
+\begin{theorem}\label{nine}
+There is a probability measure on nine points, with rational coordinates and masses and a unique atom of least mass, for which $R<0.9999$ and every zero of $C_\mu$ is farther than $1$ from that atom.
+\end{theorem}
+
+For equal masses $nC_\mu$ is the logarithmic derivative of $\prod_j(z-z_j)$, so Conjecture~9 reduces to Sendov's conjecture for simple roots. Brown and Xiang \cite[\S5]{BX} proved the polynomial result for up to eight distinct roots, counting inherited critical points. Clearing rational masses to multiplicities can make the lightest atom a repeated root, as in Theorem~\ref{nine}. It is then a critical point but a pole of $C_\mu$.
+
+\paragraph{Prior results.} Bosuwan proved Conjecture~9 for collinear supports, for three atoms, and when all lightest atoms lie on the smallest covering circle \cite[\S9]{K}. For three atoms Rangineeni \cite[\S4]{R} and Schubr \cite[Theorem~1.2]{S} both sharpened Bosuwan's quadratic-deviation bound \cite[Proposition~9.1]{K} to the weighted mean deviation.
+
+Tomov \cite{T} fixed one atom's modulus and mass in the unit disk and optimized over all other atoms and masses. His formula implies a counterexample with eleven atoms and a uniquely lightest mark, a consequence he does not state. It also gives Theorem~\ref{lower} through five atoms, including equality. Section~\ref{tomov} explains both deductions and the role of the least-mass hypothesis.
+
+\paragraph{Proof strategy.} We first certify the nine points by integer arithmetic. For the converse we adapt two ideas from Mazur's proof of Sendov's conjecture \cite{M}, as presented by Tao \cite{Tao}. Integration outwards from the lightest atom bounds the excess masses. A coefficient identity and evaluation at the origin give a competing lower bound. For eight points near the boundary these bounds alone leave a gap. Integration towards the nearest other atom gives a weighted analogue of the classical separation estimate \cite[(2.4)]{BX}.
+
+\section{Nine atoms}
+\begin{proof}[Proof of Theorem~\ref{nine}]
+Set $D=10^{10}$. Each row gives an atom at $(X+iY)/D$ of mass $W/500000$ and, when $Y>0$, its complex conjugate with the same mass.
+\begin{center}\begin{tabular}{rrr}\toprule $X$&$Y$&$W$\\\midrule
+0&0&54698\\ 2264725535&6598196582&58530\\ 8359058994&9852250963&54707\\ 14942594253&8561396824&54707\\ 19193145028&3364979312&54707\\\bottomrule\end{tabular}\end{center}
+The masses add to one and the atom at $0$ is the unique lightest. Each row satisfies $(X-9777400000)^2+Y^2<9999000000^2$, so $R<0.9999$. For the nine atoms $(X_j+iY_j)/D$ form
+\[A(z)=\sum_j W_j\prod_{k\ne j}(Dz-X_k-iY_k)=\sum_{j=0}^8c_jz^j,\qquad A^*(z)=z^8A(1/z).\]
+The $c_j$ are real integers and the zeros of $C_\mu$ are those of $A$. For $0\le i,j<8$ put $H_{ij}=\sum_{k=0}^{\min(i,j)}(c_{i-k}c_{j-k}-c_{8-i+k}c_{8-j+k})$. The script \texttt{check\_nine.py} reads this table and computes the eight leading principal minors of $H$ by fraction-free elimination. All are positive, with respectively $169$, $336$, $500$, $662$, $822$, $979$, $1133$ and $1285$ digits. Thus $H$ is positive definite. With $e(x)=(1,x,\dots,x^7)^T$, telescoping gives
+\[(1-xy)\,e(x)^THe(y)=A(x)A(y)-A^*(x)A^*(y).\]
+Let $A(x)=0$. If $|x|<1$, take $y=\bar x$. The left side is positive and the right side is $-|A^*(x)|^2\le0$. If $|x|=1$, then $A^*(x)=x^8\overline{A(x)}=0$, so $e(x)^THe(y)=0$ for every $y\neq 1/x$, contradicting the invertibility of $H$. Hence every zero has $|x|>1$.
+\end{proof}
+A separate Lean~4 proof in \texttt{WeightedNine.lean} uses Schur recursion to prove the zero exclusion and verifies a cover of radius $\le0.9999$. The strict cover inequality follows from the integer comparisons above.
+
+\paragraph{Finding the example.} Starting at a regular nonagon with the marked site at $1$, we prescribed four conjugate pairs of transform zeros $x\pm iy$ at the same distance from $1$. We took $\delta=.008$, $y^2/\delta\in\{.1,.5,1.1,2.3\}$ and $x=1-\sqrt{1+\delta-y^2}$. With the masses in the table, matching the eight nonleading coefficients of the monic numerator gave eight real equations for four conjugate pairs of sites. Applying $z\mapsto 0.996127738984(1-z)$ to the numerical solution and rounding both coordinates to ten decimal places gives the table. Only the rounded data enter the proof.
+
+\section{Normalization and the outward integral}
+We turn to Theorem~\ref{lower}. Translate, scale and rotate so that the disk is $|z|\le1$ and the chosen lightest atom is $z_0=a\in[0,1]$. Divide all masses by its mass. Put $m=n-1$ and write the masses as $m_0=1$, $m_j=1+e_j$ with $e_j\ge0$ for $j>0$. Let $E=\sum_{j>0}e_j$, $Q=n+E$ and
+\[P(z)=\prod_{j=0}^m(z-z_j),\qquad N(z)=\sum_{j=0}^m m_j\prod_{k\ne j}(z-z_k)=Q\prod_{i=1}^m(z-v_i).\]
+The $v_i$ are the zeros of the transform. Suppose $|a-v_i|\ge1$ for all $i$, and write $w_i=1/(a-v_i)$ and $D=m-\Re\sum_iw_i\ge0$. Then $|w_i|\le1$ and
+\begin{equation}\label{Na}|N(a)|=\prod_{j>0}|a-z_j|=Q\Big/\prod_i|w_i|\ge Q.\end{equation}
+
+\paragraph{The endpoints.} If $a=0$ then $|N(a)|\le1<Q$, which is impossible. Let $a=1$. Differentiating $N$ gives
+\[\Re\sum_iw_i=\Re\frac{N'(1)}{N(1)}=\sum_{j>0}(2+e_j)\Re\frac1{1-z_j}\ge m+\frac E2 .\]
+Since $|w_i|\le1$, this forces $E=0$ and every $w_i=1$. So $P'=N=nz^m$ and $P=z^n-1$. This is the equality case. Conversely the transform of the uniform measure on these vertices has all its zeros at the center. It remains to derive a contradiction for $0<a<1$.
+
+\paragraph{Notation.} For $j>0$ put $c_j=\Re z_j$, $r_j=|z_j|$, $p_j=|a-z_j|$, $y_j=(1-r_j^2)/p_j^2$ and $Y=\sum_{j>0}y_j$. Let $d=1-a$, $b=1/a$ and, for $0\le t\le1$,
+\[x=a+(b-a)t,\quad s=(1-a^2)t,\quad H=a+s,\quad\lambda=\frac{as}{H^2},\quad R_j(t)=\frac{|x-z_j|}{|b-z_j|}.\]
+Integrals without limits are over $t\in[0,1]$. We omit factors with zero exponent.
+
+\begin{lemma}\label{out}We have
+\begin{equation}\label{outward}
+\sqrt{1+(1-a^2)Y}\le\prod_{j>0}\sqrt{1+(1-a^2)y_j}\le\int H^me^{-\lambda D}\prod_{j>0}R_j(t)^{e_j}\,dt .
+\end{equation}
+With $U=1-d(1-t)$ and $L(c)=1+a^2-2ac$, also
+\begin{equation}\label{ratio}R_j^2\le U^2-2d^2t(1-t)\frac{a(1+c_j)}{L(c_j)}\le U^2\le1.\end{equation}
+\end{lemma}
+\begin{proof}
+On $[a,b]$ the function $|P(x)|\prod_{j>0}|x-z_j|^{e_j}$ is Lipschitz, since the total exponent at each $z_j$ is at least one. Away from finitely many points its derivative is at most $|N(x)|\prod_{j>0}|x-z_j|^{e_j}$ in absolute value, by logarithmic differentiation. Integrate from its zero at $a$ and divide by $(b-a)|N(a)|a^{-m}\prod_{j>0}|b-z_j|^{e_j}$. On the left use $a^2|b-z_j|^2=p_j^2+(1-a^2)(1-r_j^2)$. On the right, $a^m|N(x)/N(a)|=\prod_i|a+sw_i|$. The mean of the $|a+sw_i|^2$ is at most $H^2(1-2\lambda D/m)$, so by the arithmetic--geometric mean inequality the product is at most $H^m(1-2\lambda D/m)^{m/2}\le H^me^{-\lambda D}$. The first inequality in \eqref{outward} follows on squaring.
+
+For \eqref{ratio}, the squared ratio equals
+\[(1-t)\frac{p_j^2}{|b-z_j|^2}+t-t(1-t)\frac{(b-a)^2}{|b-z_j|^2}.\]
+Use $p_j\le a|b-z_j|$ in the first term and $a^2|b-z_j|^2\le L(c_j)$ in the last, and simplify.
+\end{proof}
+
+Let $J=\int H^m\,dt$. By \eqref{outward}, $J\ge1$. For $m\le4$ this is impossible by power means and
+\[5\Big(1-\int H^4\,dt\Big)=(1-a)^3(1+a)\big(a^4+3a(1-a^2)+4\big)>0 .\]
+From now on $m\in\{5,6,7\}$.
+
+\section{A linear inequality for the losses}
+All decimals below are exact rational numbers. ``Checked'' means that a one-variable polynomial inequality with rational coefficients has been verified by exact arithmetic, as described in Section~\ref{arith}. Put $g=(J-1)/d^2\ge0$, a polynomial in $d$ because $J=1+O(d^2)$, and
+\begin{align*}
+B_1&=\int(1-t)H^m\,dt,&B_2&=B_1-\tfrac d2\int(1-t)^2H^m\,dt,&K&=\int t(1-t)H^m\,dt,\\
+C&=\int a(1+a)tH^{m-2}\,dt,&W&=\int a^2(1+a)^2t^2H^{m-4}\,dt .
+\end{align*}
+Then $\int\lambda H^m\,dt=dC$ and $\int\lambda^2H^m\,dt=d^2W$. For $m=5,6,7$ let $d_m=.3,.4,.5$. It is checked that $g<0$ on $[d_m,1]$, so $0<d<d_m$. On $[0,d_m]$ it is checked that
+\[dg(1+J)<\tfrac12(1+a),\qquad dg<\tfrac12(C-dW/4),\qquad dg<\tfrac32B_2,\]
+and that $1/2$ in the first inequality can be replaced by $1/3$ on $[0,.1]$. These imply
+\begin{equation}\label{small}Y<\tfrac12\ \ (Y<\tfrac13\text{ if }d\le.1),\qquad D<\tfrac12,\qquad E<\tfrac32 .\end{equation}
+Indeed \eqref{outward} bounds $Y$ by $(J^2-1)/(1-a^2)$. If $D\ge\frac12$, replace the exponential in \eqref{outward} by $1-\lambda/2+\lambda^2/8$ and drop the other losses. If $E\ge\frac32$, use $U^E\le U^{3/2}\le1-\frac34(1-U^2)$. Either case contradicts a displayed inequality.
+
+When $m=7$ and $d\le.1$ we also have
+\begin{equation}\label{smaller}E<7.1d,\qquad D<.29 .\end{equation}
+Here the checks are $dg<B_1$, $g<7.1B_1$ and $dg<.29(C-.29\,dW/2)$. The first excludes $E\ge1$. Then $U^E\le1-E(1-U)$ gives the bound on $E$, and the exponential estimate at $.29$ gives the bound on $D$.
+
+Take $h=1$ if $m=7$ and $d\le.1$, and $h=2$ otherwise. Then $E+D\le h$. The weighted arithmetic--geometric mean inequality with weights $D/h$, $e_j/h$ and the remaining weight on $1$ gives
+\[e^{-\lambda D}\prod_{j>0}R_j^{e_j}\le1-\frac Dh(1-e^{-h\lambda})-\sum_{j>0}\frac{e_j}h(1-R_j^h).\]
+For $h=1$ use $U-R_j\ge(U^2-R_j^2)/2$, and for $h=2$ use \eqref{ratio} directly. In both cases
+\[\int H^m\frac{1-R_j^h}h\,dt\ge d\left(B_h+dK\frac{a(1+c_j)}{L(c_j)}\right).\]
+Also $(1-e^{-h\lambda})/h\ge\lambda-\lambda^2$ and $\sqrt{1+(1-a^2)Y}-1\ge(1-a^2)Y/(1+J)$. Inserting these in \eqref{outward} and dividing by $d$ we get
+\begin{equation}\label{first}
+D(C-dW)+Y\frac{1+a}{1+J}+\sum_{j>0}e_j\left(B_h+dK\frac{a(1+c_j)}{L(c_j)}\right)\le dg .
+\end{equation}
+
+\section{The sum of the zeros and the origin}
+Let $\beta=1-1/Q$. Put $\bs=.89$ if $h=1$ and $\bs=.9$ otherwise. By \eqref{small} and \eqref{smaller}, $\beta\le\bs$. Define
+\[T=m-\bs\Big(1+\frac1a\Big)-\frac{54d^{m-1}}a,\qquad A=1+\frac{108}a\,\eta_m\Big(d^2+\frac am\Big)^{\lfloor m/2\rfloor},\]
+where $\eta_5=\eta_7=.6$ and $\eta_6=1$.
+
+\begin{lemma}\label{origin}$\displaystyle dT\le AD+1.3Y+\sum_{j>0}e_jc_j$.\end{lemma}
+\begin{proof}
+Each $\Re w_i\ge1-D>0$, so $\Re(1/w_i)\ge\Re w_i$ and $\Re\sum_iv_i\le-md+D$. The coefficient of $z^{m-1}$ in $N$ and the transform at zero give
+\[\sum_iv_i=\beta\sum_{j=0}^mm_jz_j-\sum_{j>0}e_jz_j,\qquad\sum_{j=0}^m\frac{m_j}{z_j}=-\frac{N(0)}{P(0)} .\]
+Here $P(0)\ne0$. Indeed $p_j\le1+r_j$ gives $y_j\ge(1-r_j)/(1+r_j)$, and hence
+\[\prod_{j>0}r_j\ge\prod_{j>0}\frac{1-y_j}{1+y_j}\ge\frac{1-Y}{1+Y}>\frac13,\]
+using $\frac{1-u}{1+u}\cdot\frac{1-v}{1+v}\ge\frac{1-u-v}{1+u+v}$ for $u,v\ge0$, $u+v\le1$. Since $\Re(1/z_j)-c_j=c_jy_jp_j^2/r_j^2$, subtracting real parts gives
+\begin{equation}\label{sum}
+md\le D+\sum_{j>0}e_jc_j+\beta\left(\frac1a-a+\sum_{j>0}(1+e_j)y_j\frac{c_jp_j^2}{r_j^2}+\left|\frac{N(0)}{P(0)}\right|\right).
+\end{equation}
+
+\emph{Radial term.} Only sites with $c_j\ge0$ matter. For these $1-r_j^2=y_jp_j^2\le(a^2+r_j^2)/2$, so $r_j^2\ge\frac13$, and $r_j^2\ge\frac12$ if $a\ge.9$ by the stronger bound on $Y$. Completing a square in $c_j$,
+\[\frac{c_jp_j^2}{r_j^2}\le\frac{(a^2+r_j^2)^2}{8ar_j^2}=\frac18\left(\frac{a^3}{r_j^2}+2a+\frac{r_j^2}a\right)\le\frac9{16}.\]
+The expression is separately convex in $a$ and $r_j^2$, so it is enough to look at the corners of $[.5,.9]\times[\frac13,1]$ and $[.9,1]\times[\frac12,1]$. As $1+e_j<2.5$ and $.9\cdot2.5\cdot\frac9{16}<1.3$, the sum over $j$ in \eqref{sum}, multiplied by $\beta$, is at most $1.3Y$.
+
+\emph{Origin term.} We have $\prod_i|w_i|\ge\prod_i\Re w_i\ge1-D>\frac12$, so $|N(a)|<20$ by \eqref{Na}. Since $N(0)/N(a)=\prod_i(1-aw_i)$ and $|P(0)|>a/3$,
+\[\beta\left|\frac{N(0)}{P(0)}\right|\le\frac{54}a\prod_i|1-aw_i|\le\frac{54}a\Big(d^2+\frac{2aD}m\Big)^{m/2}.\]
+The last step uses $|1-aw_i|^2\le d^2+2a(1-\Re w_i)$ and the arithmetic--geometric mean inequality. The right side is convex in $D$, so on $[0,\frac12]$ it lies below its chord. For odd $m$ it is checked that $d^2+a/m<.36$. Dropping a nonpositive term, the right side is at most $54d^m/a+(A-1)D$. Insert both bounds and $1/a-a=d(1+1/a)$ in \eqref{sum}.
+\end{proof}
+
+\section{Comparison of coefficients}\label{compare}
+On $[0,d_m]$ it is checked that
+\begin{equation}\label{two}T>0,\qquad T(C-dW)>Ag,\qquad T(1+a)>1.3g(1+J),\end{equation}
+with $\bs=.9$. Since $g\ge0$ in our application, this also gives $C-dW>0$. Decreasing $\bs$ only increases $T$. We claim that for each $c=c_j$
+\begin{equation}\label{third}T\left(B_h+dK\frac{a(1+c)}{L(c)}\right)>cg .\end{equation}
+Since $dT>0$, Lemma~\ref{origin} forces at least one of $D,Y,E$ to be positive. Thus \eqref{first}, \eqref{two}, \eqref{third} and Lemma~\ref{origin} would give
+\begin{align*}
+dTg&\ge T\Big(D(C-dW)+Y\frac{1+a}{1+J}+\sum_{j>0}e_j\Big(B_h+dK\frac{a(1+c_j)}{L(c_j)}\Big)\Big)\\
+&>g\Big(AD+1.3Y+\sum_{j>0}e_jc_j\Big)\ge dTg ,
+\end{align*}
+a contradiction.
+
+For $m=5,6$, and for $m=7$ with $d\ge.31$, it is checked that $TB_2>g$, which implies \eqref{third}. For $m=7$ and smaller $d$, put
+\[F(c)=aT\big(B_hL(c)+dKa(1+c)\big)-agcL(c)=u_0+u_1c+u_2c^2 .\]
+Thus \eqref{third} amounts to $F(c)>0$. On $[.07,.1]$ with $h=1$ and on $[.1,.31]$ with $h=2$, it is checked with $\bs=.9$ that $u_2>0$ and $4u_0u_2>u_1^2$. Thus $F>0$ there, and increasing $T$ preserves this on $[-1,1]$.
+
+For $m=7$ and $0<d\le.07$ we take $h=1$ and $\bs=.89$. Large positive $c_j$ cause trouble. The term $e_jc_j$ in Lemma~\ref{origin} can then outweigh the contribution of $e_j$ in \eqref{first} after scaling. But $p_j^2\le L(c_j)$, so separating the sites from $a$ rules out such $c_j$.
+
+In each row of the table, $u$ is an upper bound for $E$ by \eqref{smaller}. Lemma~\ref{gap} below shows $p_j>R_*$ for all $j>0$, so that $c_j<c_*:=(1+a^2-R_*^2)/(2a)$.
+\begin{center}\begin{tabular}{lcc}\toprule Range of $d$&$u$&$R_*$\\\midrule
+$[0,.018]$&.13&.715\\ $[.018,.028]$&.20&.694\\ $[.028,.038]$&.27&.676\\ $[.038,.050]$&.36&.656\\ $[.050,.070]$&.50&.627\\\bottomrule\end{tabular}\end{center}
+On each closed interval it is checked that $u_2>0$, $F'(c_*)<0$ and $F(c_*)>0$. Hence $F(c)>0$ for $c\le c_*$.
+
+\section{Separation near the boundary}
+\begin{lemma}\label{gap}For $m=7$ and $d$ in a given row, $|a-z_j|>R_*$ for all $j>0$.\end{lemma}
+\begin{proof}
+Let $z_*$ be a nearest other atom, $\ell=a-z_*$, $\rho=|\ell|$ and $\xi_j=\ell/(a-z_j)$, so $|\xi_j|\le1$. On $z=a-t\ell$ take
+\[V(t)=\prod_{j>0}(1-t\xi_j)^{e_j}\]
+omitting zero exponents. On $[0,1)$ the bases have positive real part, so take continuous logarithms starting at zero. The product $V$ extends continuously to $1$, since any vanishing base with positive exponent gives a factor tending to zero. On the open segment $\frac d{dt}(P(z)V(t))=-\ell N(z)V(t)$. The primitive vanishes at both ends and its derivative is bounded, so
+\[0=\int V(t)\prod_{i=1}^7(1-t\ell w_i)\,dt .\]
+With $V$ fixed this is a symmetric multiaffine polynomial in the seven numbers $\ell w_i$, all of modulus at most $\rho$. By the disk case of the Grace--Walsh--Szeg\H{o} theorem, proved below for completeness, there is $q$ with $|q|\le\rho$ and
+\begin{equation}\label{diag}\int V(t)(1-tq)^7\,dt=0 .\end{equation}
+
+\emph{The disk case.} Let a symmetric multiaffine polynomial in $k$ variables have diagonal $f(z)$ without zeros in $|z|\le\rho$. Fixing one variable $x$ in this disk leaves the diagonal $f(z)+(x-z)f'(z)/k$. For $z$ in the disk the set $\{w:|zw-1|>\rho|w|\}$ is convex, as one sees by expanding squares. It contains $0$ and $1/(z-r)$ for each root $r$ of $f$. So it contains $f'(z)/(kf(z))$, the average of the root contributions padded with $k-\deg f$ zeros. It does not contain $1/(z-x)$ if $x\ne z$. Hence the new diagonal has no zero in the disk, the case $x=z$ being immediate. Iterating proves the claim.
+
+\emph{The weight.} Put $t_0=\frac13$ and $\kappa=\frac23$. We claim
+\begin{equation}\label{weight}\left|\frac{V(t)}{V(t_0)}-1\right|\le B(t):=\left|\Big(\frac{1-t}\kappa\Big)^u-1\right| .\end{equation}
+This is clear if $E=0$. For $t<t_0$ the logarithmic derivative of $V$ is at most $E/(1-t)$ in modulus. Integrate and use $|e^z-1|\le e^{|z|}-1$. For $t_0<t<1$ put $\sigma=(t-t_0)/\kappa$ and $\zeta_j=\kappa\xi_j/(1-t_0\xi_j)$, so that $|\zeta_j|\le1$. The function
+\[\phi(z)=1-\exp\Big(\sum_j\frac{e_j}E\log(1-z\zeta_j)\Big)\]
+maps the open unit disk into itself, because the image of the disk under $\log(1-z)$ is the convex set $\{x+iy:|y|<\pi/2,\ x<\log(2\cos y)\}$. Since $\phi(0)=0$, Schwarz's lemma gives $|\phi(\sigma)|\le\sigma$. By continuity from $t_0$, the logarithm of $1-\sigma\zeta_j$ is the difference of the logarithms at $t$ and $t_0$. Thus $V(t)/V(t_0)=(1-\phi(\sigma))^E$. All nonconstant Taylor coefficients of $(1-z)^E$ are nonpositive since $0<E\le u\le1$. So the error is at most $1-(1-\sigma)^E\le1-(1-\sigma)^u$. This proves \eqref{weight}, at $t=1$ by continuity.
+
+\emph{Conclusion.} Let $S(q)=\int(1-tq)^7\,dt=(1-(1-q)^8)/(8q)$, with $S(0)=1$. Its zeros have modulus at least $\sqrt{2-\sqrt2}>\frac34$. On $q=R_*e^{i\theta}$ put $Z=1-2R_*t\cos\theta+R_*^2t^2$. By \eqref{weight} and $Z^{7/2}\le(Z^3+Z^4)/2$,
+\begin{equation}\label{rouche}
+\left|\int\frac{V(t)}{V(t_0)}(1-tq)^7\,dt-S(q)\right|\le\int\frac{Z^3+Z^4}2B(t)\,dt<|S(q)| .
+\end{equation}
+The last inequality is checked for each row. By Rouch\'e's theorem the integral in \eqref{diag} has no zero in $|q|\le R_*$. Therefore $\rho>R_*$.
+\end{proof}
+This completes the proof of Theorem~\ref{lower}.\qed
+
+\section{Exact arithmetic}\label{arith}
+The script \texttt{check\_eight.py} verifies every inequality marked as checked, using only rational numbers. Integrals of $H^mt^j$ are expanded by the binomial theorem, and denominators are cleared by multiplying $T$ and $A$ by $a>0$. For a polynomial $p$ on $[l,r]$ write $p(l+(r-l)x)=\sum_{j\le k}a_jx^j$. If all its Bernstein coefficients $\sum_{j\le i}\binom ija_j/\binom kj$ are positive, then $p>0$ on $[l,r]$. Otherwise the interval is bisected, and the script fails if a depth limit is reached.
+
+For \eqref{rouche} both sides are squared after multiplication by $8R_*$, and $|1-(1-q)^8|^2$ is expanded in $x=\cos\theta$. With $v=1-t$,
+\[\int_0^1v^j\left|\Big(\frac v\kappa\Big)^u-1\right|dv=\frac{2\kappa^{j+1}-1}{j+1}+\frac{\kappa^{-u}-2\kappa^{j+1}}{j+1+u} .\]
+The number $\kappa^{-u}$ is replaced by a rational upper bound found by comparing integer powers. Its total coefficient is $\frac12\int(Z^3+Z^4)(1-t)^u\,dt\ge0$, so this can only increase the bound. The script also checks the constants $20$, $54$, $\frac9{16}$, $1.3$, $\bs$ and $\frac34$ and the identity for $m=4$ used in the text. A second script, \texttt{check\_eight\_sturm.py}, derives the polynomials symbolically and tests signs by counting real roots. For an indication of the precision needed, at $d=.038$ in the fourth row ($R_*=.656$), the left side of \eqref{third} divided by the right side at $c=c_*$ is about $1.0001$.
+
+\section{Consequences of Tomov's formula}\label{tomov}
+Our proofs of Theorems~\ref{lower} and~\ref{nine} do not use these comparisons. In the closed unit disk fix one marked atom at $r\in(0,1)$ with mass $t$, and allow the other $m$ atoms and their masses to vary. By \cite[Theorem~3.2]{T} the largest possible nearest-zero distance is $r-b$, where
+\[
+t=\frac{(r-x)(1-rx)}{x(1-r^2)},\quad 0<x<r,\qquad
+C=\frac{r-x}{x(1-rx)},\quad q=C^{1/m},\quad b=\frac{x-q}{1-xq}.
+\]
+For fixed $r$, both $t$ and $C$ decrease with $x$, since their derivatives have the signs of $1-1/x^2$ and $-(1-2rx+x^2)$ respectively. As $t$ increases, $x$ decreases and $q$ increases, so $b$ decreases.
+
+\paragraph{A lightest mark.} Take $m=10$, $r=99/101$ and $x=31/33$, giving $t=68/775$ and $C=17/31$. With $f_x(u)=(x+u)/(1+xu)$ we have
+\[
+ f_x(1-r)^{10}<C<f_x(1/49)^{10}.
+\]
+Since $f_x$ is increasing on $(-1,1)$ and $f_x(-b)=q$, we have $1-r<-b<1/49$. Thus $r-b>1$. The unmarked atoms $\lambda$ of the extremizer lie on the unit circle. By \cite[(12)]{T} their masses are
+\[
+ \tau(\lambda)=\frac{1+tP_r(\lambda)}{1+10P_b(\lambda)-P_r(\lambda)},\qquad
+ P_s(\lambda)=\frac{1-s^2}{|\lambda-s|^2},
+\]
+with positive denominator. Since $P_b\le50/48$ and $P_r\ge1/100$,
+\[
+ 1/t-1-10P_b+2P_r\ge 1/t-1-10\cdot50/48+2/100=1/2550>0.
+\]
+Hence $\tau(\lambda)>t$ at every unmarked atom. The covering radius is at most one.
+
+\paragraph{A mark of at most average mass.} By monotonicity it suffices to test $t=1/(m+1)$. At $r=0$ the maximum is $t^{1/m}<1$. At $r=1$ it is $2mt/(1+(m-1)t)$, equal to one at mean mass, with only the uniform regular polygon attaining it \cite[Theorems~2.1 and~3.1]{T}. For $0<r<1$ put $d=1-r$ and
+\begin{align*}
+ L&=(m+1)(r-x)(1-rx)-x(1-r^2),\\
+ G&=x(1-rx)(x+d)^m-(r-x)(1+xd)^m .
+\end{align*}
+At the unique root of $L$ in $(0,r)$, the condition $r-b<1$ is equivalent to $q<f_x(d)$, or $G>0$. This holds near $r=0$, since $C=t(1-r^2)/(1-rx)^2\to t$ and $f_x(d)\to1$. For $m=1,2,3,4$, put $B(r)=\operatorname{Res}_x(L,G)$. The polynomial $(1+z)^{\deg B}B(z/(1+z))$ has respectively $3,5,9,11$ nonzero coefficients, all of one sign in each case. Thus $B$ has no zero in $(0,1)$ and $G$ stays positive along the continuous branch. This proves the bound and its equality case through five sites.
+
+For $m=5$, $r=9/10$, the root $x=(221-\sqrt{2185})/216$ gives $G<0$. Thus six sites suffice at mean mass. Tomov's seven-site example \cite[p.~7]{T} also uses mean mass. Both violations have an unmarked atom lighter than the mark, since otherwise all masses would be equal, contrary to Theorem~\ref{lower}. The exact comparisons in this section are reproduced by \texttt{check\_mean\_mass.py}.
+
+\paragraph{Use of AI.} AI systems developed and checked substantial parts of the proofs, code and exposition. The Lean verification covers the nine-site witness with a non-strict cover bound. The proof through eight sites is analytic with exact arithmetic checks.
+
+\begin{thebibliography}{9}
+\bibitem{BX} J. E. Brown and G. Xiang, \href{https://www.math.purdue.edu/~brown00/sendov8.pdf}{\emph{Proof of the Sendov conjecture for polynomials of degree at most eight}}, J. Math. Anal. Appl. \textbf{232} (1999), 272--292.
+\bibitem{K} D. Khavinson, R. Pereira, M. Putinar, E. B. Saff and S. Shimorin, \emph{Borcea's variance conjectures on the critical points of polynomials}, in \emph{Notions of Positivity and the Geometry of Polynomials}, Birkh\"auser, 2011, \href{https://arxiv.org/abs/1010.5167}{arXiv:1010.5167}, Conjecture~9.
+\bibitem{M} L. Mazur, \href{https://www.proofatlas.ai/papers/sendov-conjecture/SENDOV_CONJECTURE_PROOF_AUGUST_5_2026.pdf}{\emph{A computer-assisted proof of Sendov's conjecture}}, 2026.
+\bibitem{R} S. S. Rangineeni, \emph{Borcea's mean-deviation bound for at most three distinct zeros}, preprint, 10 December 2026, \href{https://doi.org/10.5281/zenodo.25059063}{doi:10.5281/zenodo.25059063}.
+\bibitem{S} S. Schubr, \emph{Borcea's mean-deviation conjecture for quartic polynomials and for polynomials with three distinct zeros}, preprint, 11 December 2026, \href{https://doi.org/10.5281/zenodo.25109672}{doi:10.5281/zenodo.25109672}.
+\bibitem{Tao} T. Tao, \emph{A digestion of the proof of Sendov's conjecture}, \href{https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/}{blog post}, 12 August 2026.
+\bibitem{T} L. P. Tomov, \emph{How far can the nearest zero of a weighted derivative be?}, preprint, 26 November 2026, \href{https://doi.org/10.5281/zenodo.24570727}{doi:10.5281/zenodo.24570727}.
+\end{thebibliography}
+
+\bigskip
+\noindent\small\textcopyright~2026 Shrish Premkrishna. This paper is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
